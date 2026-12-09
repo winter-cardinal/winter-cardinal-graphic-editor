@@ -2640,9 +2640,10 @@ export class EEditorShape extends DPane<EThemeEditorShape, DContentOptions, EEdi
 		if (last != null && last.points != null) {
 			const points = last.points;
 			const hasLine = EShapeCapabilities.contains(last, EShapeCapability.LINE);
-			if (hasLine) {
+			const isLineLocked = this.isLocked(last, EShapeCapability.LINE);
+			if (hasLine || isLineLocked) {
 				layoutLine.show();
-				buttonLineLock.state.isActive = this.isLocked(last, EShapeCapability.LINE);
+				buttonLineLock.state.isActive = isLineLocked;
 				buttonLineClosed.state.isActive = (points.style & EShapePointsStyle.CLOSED) !== 0;
 				selectLineType.value = points.style & EShapePointsStyle.FORMATTER_MASK;
 				selectLineType.show();
@@ -2651,9 +2652,11 @@ export class EEditorShape extends DPane<EThemeEditorShape, DContentOptions, EEdi
 				selectLineType.hide();
 			}
 
-			if (EShapeCapabilities.contains(last, EShapeCapability.LINE_TAIL)) {
+			const hasLineTail = EShapeCapabilities.contains(last, EShapeCapability.LINE_TAIL);
+			const isLineTailLocked = this.isLocked(last, EShapeCapability.LINE_TAIL);
+			if (hasLineTail || isLineTailLocked) {
 				layoutLineTail.show();
-				buttonLineTailLock.state.isActive = this.isLocked(last, EShapeCapability.LINE_TAIL);
+				buttonLineTailLock.state.isActive = isLineTailLocked;
 
 				const markerTail = points.marker.tail;
 				selectLineTailType.show();
@@ -2684,9 +2687,11 @@ export class EEditorShape extends DPane<EThemeEditorShape, DContentOptions, EEdi
 				inputLineTailMargin.hide();
 			}
 
-			if (EShapeCapabilities.contains(last, EShapeCapability.LINE_HEAD)) {
+			const hasLineHead = EShapeCapabilities.contains(last, EShapeCapability.LINE_HEAD);
+			const isLineHeadLocked = this.isLocked(last, EShapeCapability.LINE_HEAD);
+			if (hasLineHead || isLineHeadLocked) {
 				layoutLineHead.show();
-				buttonLineHeadLock.state.isActive = this.isLocked(last, EShapeCapability.LINE_HEAD);
+				buttonLineHeadLock.state.isActive = isLineHeadLocked;
 
 				const markerHead = points.marker.head;
 				selectLineHeadType.show();
