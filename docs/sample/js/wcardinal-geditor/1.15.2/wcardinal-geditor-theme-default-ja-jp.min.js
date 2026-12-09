@@ -1,5 +1,5 @@
 /*
- WinterCardinal Graphic Editor v1.15.1
+ WinterCardinal Graphic Editor v1.15.2
  Copyright (C) TOSHIBA Coorporation
  SPDX-License-Identifier: Apache-2.0
 

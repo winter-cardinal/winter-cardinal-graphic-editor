@@ -1,5 +1,5 @@
 /*
- WinterCardinal Graphic Editor v1.15.1
+ WinterCardinal Graphic Editor v1.15.2
  Copyright (C) TOSHIBA Coorporation
  SPDX-License-Identifier: Apache-2.0
 
@@ -24199,9 +24199,10 @@
           if (last != null && last.points != null) {
               var points = last.points;
               var hasLine = wcardinalUi.EShapeCapabilities.contains(last, wcardinalUi.EShapeCapability.LINE);
-              if (hasLine) {
+              var isLineLocked = this.isLocked(last, wcardinalUi.EShapeCapability.LINE);
+              if (hasLine || isLineLocked) {
                   layoutLine.show();
-                  buttonLineLock.state.isActive = this.isLocked(last, wcardinalUi.EShapeCapability.LINE);
+                  buttonLineLock.state.isActive = isLineLocked;
                   buttonLineClosed.state.isActive = (points.style & wcardinalUi.EShapePointsStyle.CLOSED) !== 0;
                   selectLineType.value = points.style & wcardinalUi.EShapePointsStyle.FORMATTER_MASK;
                   selectLineType.show();
@@ -24210,9 +24211,11 @@
                   layoutLine.hide();
                   selectLineType.hide();
               }
-              if (wcardinalUi.EShapeCapabilities.contains(last, wcardinalUi.EShapeCapability.LINE_TAIL)) {
+              var hasLineTail = wcardinalUi.EShapeCapabilities.contains(last, wcardinalUi.EShapeCapability.LINE_TAIL);
+              var isLineTailLocked = this.isLocked(last, wcardinalUi.EShapeCapability.LINE_TAIL);
+              if (hasLineTail || isLineTailLocked) {
                   layoutLineTail.show();
-                  buttonLineTailLock.state.isActive = this.isLocked(last, wcardinalUi.EShapeCapability.LINE_TAIL);
+                  buttonLineTailLock.state.isActive = isLineTailLocked;
                   var markerTail = points.marker.tail;
                   selectLineTailType.show();
                   selectLineTailType.value = markerTail.type;
@@ -24240,9 +24243,11 @@
                   buttonLineTailColor.hide();
                   inputLineTailMargin.hide();
               }
-              if (wcardinalUi.EShapeCapabilities.contains(last, wcardinalUi.EShapeCapability.LINE_HEAD)) {
+              var hasLineHead = wcardinalUi.EShapeCapabilities.contains(last, wcardinalUi.EShapeCapability.LINE_HEAD);
+              var isLineHeadLocked = this.isLocked(last, wcardinalUi.EShapeCapability.LINE_HEAD);
+              if (hasLineHead || isLineHeadLocked) {
                   layoutLineHead.show();
-                  buttonLineHeadLock.state.isActive = this.isLocked(last, wcardinalUi.EShapeCapability.LINE_HEAD);
+                  buttonLineHeadLock.state.isActive = isLineHeadLocked;
                   var markerHead = points.marker.head;
                   selectLineHeadType.show();
                   selectLineHeadType.value = markerHead.type;
