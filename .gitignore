@@ -5,6 +5,7 @@ node_modules
 dist
 
 .classpath
+.claude
 .project
 .settings
 .vscode

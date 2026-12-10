@@ -2645,8 +2645,10 @@ export class EEditorShape extends DPane<EThemeEditorShape, DContentOptions, EEdi
 				layoutLine.show();
 				buttonLineLock.state.isActive = isLineLocked;
 				buttonLineClosed.state.isActive = (points.style & EShapePointsStyle.CLOSED) !== 0;
+				buttonLineClosed.state.isEnabled = hasLine;
 				selectLineType.value = points.style & EShapePointsStyle.FORMATTER_MASK;
 				selectLineType.show();
+				selectLineType.state.isEnabled = hasLine;
 			} else {
 				layoutLine.hide();
 				selectLineType.hide();
@@ -2661,21 +2663,25 @@ export class EEditorShape extends DPane<EThemeEditorShape, DContentOptions, EEdi
 				const markerTail = points.marker.tail;
 				selectLineTailType.show();
 				selectLineTailType.value = markerTail.type;
+				selectLineTailType.state.isEnabled = hasLineTail;
 
 				layoutLineTailSize.show();
 				inputLineTailSizeX.value = markerTail.size.x;
+				inputLineTailSizeX.state.isEnabled = hasLineTail;
 				inputLineTailSizeY.value = markerTail.size.y;
+				inputLineTailSizeY.state.isEnabled = hasLineTail;
 
 				buttonLineTailColor.show();
 				const markerTailFill = markerTail.fill;
 				const buttonLineTailColorValue = buttonLineTailColor.value;
 				buttonLineTailColorValue.color = markerTailFill.color;
 				buttonLineTailColorValue.alpha = markerTailFill.alpha;
-				buttonLineTailColor.state.isEnabled = markerTailFill.enable;
+				buttonLineTailColor.state.isEnabled = markerTailFill.enable && hasLineTail;
 
 				if (last instanceof EShapeConnectorLine) {
 					inputLineTailMargin.show();
 					inputLineTailMargin.input.value = last.edge.tail.margin;
+					inputLineTailMargin.state.isEnabled = hasLineTail;
 				} else {
 					inputLineTailMargin.hide();
 				}
@@ -2696,21 +2702,25 @@ export class EEditorShape extends DPane<EThemeEditorShape, DContentOptions, EEdi
 				const markerHead = points.marker.head;
 				selectLineHeadType.show();
 				selectLineHeadType.value = markerHead.type;
+				selectLineHeadType.state.isEnabled = hasLineHead;
 
 				layoutLineHeadSize.show();
 				inputLineHeadSizeX.value = markerHead.size.x;
+				inputLineHeadSizeX.state.isEnabled = hasLineHead;
 				inputLineHeadSizeY.value = markerHead.size.y;
+				inputLineHeadSizeY.state.isEnabled = hasLineHead;
 
 				buttonLineHeadColor.show();
 				const markerHeadFill = markerHead.fill;
 				const buttonLineHeadColorValue = buttonLineHeadColor.value;
 				buttonLineHeadColorValue.color = markerHeadFill.color;
 				buttonLineHeadColorValue.alpha = markerHeadFill.alpha;
-				buttonLineHeadColor.state.isEnabled = markerHeadFill.enable;
+				buttonLineHeadColor.state.isEnabled = markerHeadFill.enable && hasLineHead;
 
 				if (last instanceof EShapeConnectorLine) {
 					inputLineHeadMargin.show();
 					inputLineHeadMargin.input.value = last.edge.head.margin;
+					inputLineHeadMargin.state.isEnabled = hasLineHead;
 				} else {
 					inputLineHeadMargin.hide();
 				}
