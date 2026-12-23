@@ -1597,7 +1597,7 @@ export class EEditorShape extends DPane<EThemeEditorShape, DContentOptions, EEdi
 			width: "100%",
 			min: 0,
 			step: 1,
-			max: 180,
+			max: 360,
 			text: {
 				formatter: (value: number): string => {
 					return `${+(value * toDegree).toFixed(2)}°`;
