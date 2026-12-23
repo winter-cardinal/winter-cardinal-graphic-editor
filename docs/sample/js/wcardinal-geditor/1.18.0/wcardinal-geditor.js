@@ -1,5 +1,5 @@
 /*
- WinterCardinal Graphic Editor v1.17.0
+ WinterCardinal Graphic Editor v1.18.0
  Copyright (C) TOSHIBA Coorporation
  SPDX-License-Identifier: Apache-2.0
 
@@ -23087,7 +23087,7 @@
               width: "100%",
               min: 0,
               step: 1,
-              max: 180,
+              max: 360,
               text: {
                   formatter: function (value) {
                       return "".concat(+(value * toDegree).toFixed(2), "\u00B0");
